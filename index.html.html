@@ -3097,6 +3097,18 @@ function dismissInstall() { document.getElementById('installBanner')?.remove(); 
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 // ===== INIT =====
+function checkAdminAccess() {
+  const params = new URLSearchParams(window.location.search);
+  const adminBtn = document.getElementById('adminLoginBtn');
+  if (adminBtn) {
+    if (params.get('admin_access') === 'true') {
+      adminBtn.style.display = 'flex';
+    } else {
+      adminBtn.style.display = 'none';
+    }
+  }
+}
+
 // Tunjuk login screen terus tanpa tunggu
 showScreen('loginScreen');
 switchLoginTab('vendor');
